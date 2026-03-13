@@ -117,10 +117,25 @@ export default function DashboardPage() {
                             </button>
                         </div>
                     ) : (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 gap-6">
                             {tracks.map(track => {
                                 const trackCompleted = track.tasks.filter(t => t.status === "Completed").length;
                                 const trackPercent = track.tasks.length > 0 ? Math.round((trackCompleted / track.tasks.length) * 100) : 0;
+
+                                const today = new Date();
+                                const todayStr = format(today, "yyyy-MM-dd");
+                                const tasksToday = track.tasks.filter(t => t.date === todayStr);
+                                const remainingToday = tasksToday.filter(t => t.status !== 'Completed' && t.status !== 'Skipped').length;
+                                
+                                const startDate = new Date(track.startDate);
+                                // Set hours to 0 to properly compare dates regardless of current time of day
+                                startDate.setHours(0, 0, 0, 0);
+                                const todayNormalized = new Date(today);
+                                todayNormalized.setHours(0, 0, 0, 0);
+                                
+                                const timeDiff = startDate.getTime() - todayNormalized.getTime();
+                                const daysUntilStart = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                                const isUpcoming = daysUntilStart > 0;
 
                                 return (
                                     <Link
@@ -137,9 +152,29 @@ export default function DashboardPage() {
                                                     {track.title}
                                                 </h3>
                                             </div>
-                                            {track.isPaused && (
-                                                <span className="text-xs font-bold px-2 py-1 rounded" style={{ backgroundColor: '#E3DBBB', color: '#41431B' }}>Paused</span>
-                                            )}
+                                            <div className="flex gap-2">
+                                                {isUpcoming ? (
+                                                     <span className="text-xs font-bold px-2 py-1 rounded border bg-blue-50 text-blue-600 border-blue-200">
+                                                         Starts in {daysUntilStart} day{daysUntilStart > 1 ? 's' : ''}
+                                                     </span>
+                                                ) : (
+                                                    <>
+                                                        {tasksToday.length > 0 && remainingToday > 0 && (
+                                                            <span className="text-xs font-bold px-2 py-1 rounded border" style={{ backgroundColor: '#F8F3E1', color: '#41431B', borderColor: '#AEB784' }}>
+                                                                {remainingToday} task{remainingToday > 1 ? 's' : ''} left
+                                                            </span>
+                                                        )}
+                                                        {tasksToday.length > 0 && remainingToday === 0 && (
+                                                            <span className="text-xs font-bold px-2 py-1 rounded border bg-emerald-100 text-emerald-700 border-emerald-200">
+                                                                Done
+                                                            </span>
+                                                        )}
+                                                    </>
+                                                )}
+                                                {track.isPaused && (
+                                                    <span className="text-xs font-bold px-2 py-1 rounded" style={{ backgroundColor: '#E3DBBB', color: '#41431B' }}>Paused</span>
+                                                )}
+                                            </div>
                                         </div>
 
                                         <div className="flex items-center gap-2 text-sm font-semibold mb-4 relative z-10" style={{ color: '#AEB784' }}>

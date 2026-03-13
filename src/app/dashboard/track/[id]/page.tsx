@@ -183,6 +183,9 @@ export default function TrackDetailPage({ params }: { params: Promise<{ id: stri
                                         <h3 className="text-lg font-bold mb-4 flex items-center gap-3" style={{ color: '#41431B' }}>
                                             {format(parseISO(dayLabel), "EEEE, MMM d")}
                                             <span className="text-xs font-bold px-2 py-0.5 rounded" style={{ backgroundColor: '#E3DBBB', color: '#41431B' }}>Day {dayIndex + 1}</span>
+                                            {dayLabel === format(new Date(), "yyyy-MM-dd") && (
+                                                <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-600 border border-amber-200">Today</span>
+                                            )}
                                         </h3>
 
                                         <div className="space-y-3">
