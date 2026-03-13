@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-neon-blue: #00f0ff;
+  --color-neon-pink: #ff007f;
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+:root {
+  --background: #f8f3e1;
+  /* sub heading logic changed to background as it's the lightest */
+  --foreground: #41431B;
+  /* Primary Color */
+
+  --color-primary: #41431B;
+  --color-secondary: #aeb784;
+  --color-accent: #e3dbbb;
+  /* Heading color treated as accent block/surface */
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+@utility glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+
+@utility neon-text-blue {
+  text-shadow: none;
+  color: var(--color-primary);
+}
+
+@utility neon-text-pink {
+  text-shadow: none;
+  color: var(--color-secondary);
+}
+
+@utility neon-box-purple {
+  box-shadow: 0 4px 15px rgba(65, 67, 27, 0.1);
+}
+
+.neon-btn {
+  background-color: var(--color-primary);
+  color: #f8f3e1;
+  box-shadow: 0 4px 10px rgba(65, 67, 27, 0.2);
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.neon-btn:hover {
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+  box-shadow: 0 6px 15px rgba(174, 183, 132, 0.4);
+}
